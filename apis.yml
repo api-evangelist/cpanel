@@ -1,0 +1,3467 @@
+aid: cpanel
+name: cPanel
+kind: company
+description: cPanel is a web-based control panel that provides a graphical interface and automation tools
+  to simplify the management of web hosting services. cPanel exposes a family of HTTP APIs (UAPI, WHM
+  API 1, and the legacy cPanel API 2) for automating account, domain, email, database, DNS, and server-wide
+  operations. APIs accept API tokens or Basic Authentication and return JSON or XML responses.
+deliveryModel:
+  model: self-hosted
+  open_source: false
+  commercial: true
+  callable_host: false
+  label: Self-hosted software · you run the server that serves the API
+  confidence: high
+  source:
+  - openapi
+  - pricing
+  - docs
+  generated: '2026-09-05'
+  method: searched
+  note: Corrected from saas on 2026-09-05. cPanel & WHM is licensed software installed on the customer's
+    own server; the OpenAPI servers[] are templated https://{host}:{port} against that machine. The one
+    vendor-hosted API is Manage2 (licensing) at manage2.cpanel.net.
+accessModel:
+  pricing: paid
+  onboarding: self-serve
+  trial: true
+  try_now: false
+  public: true
+  label: Paid licence · Self-serve signup · 15-day free trial
+  confidence: high
+  source:
+  - plans
+  - pricing
+  - authentication
+  - sandbox
+  generated: '2026-09-05'
+  method: searched
+  note: 'Corrected from freemium/trial:false on 2026-09-05 against https://cpanel.net/pricing/. There
+    is no free tier and no metered API pricing: licences start at $29.99/mo for one cPanel account and
+    every API is included at no extra cost. There is a 15-day free trial with no credit card, but it is
+    a licence to install on your own server, not a hosted try-now sandbox.'
+image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/cpanel.png
+url: https://raw.githubusercontent.com/api-evangelist/cpanel/refs/heads/main/apis.yml
+type: Index
+access: 3rd-Party
+position: Consuming
+created: '2025-02-09'
+modified: '2026-09-05'
+x-docs-platform: redocly
+x-docs-platform-confidence: high
+x-docs-platform-checked: 2026-09-24
+tags:
+- Control Panel
+- DNS
+- Domains
+- Email
+- Hosting
+- Reseller
+- Server Administration
+- Web Hosting
+- WHM
+specificationVersion: '0.23'
+apis:
+- aid: cpanel:cpanel-api-2
+  name: cPanel API 2 (Legacy)
+  description: >-
+    cPanel API 2 is the legacy XML/JSON API for cPanel-user operations. cPanel marks the whole system
+    deprecated on every function page and directs new development to UAPI, but it remains supported for
+    backward compatibility and no removal date is published. At least one function (MysqlFE::userdbprivs)
+    is documented as deprecated, non-functional and without a UAPI equivalent, so the migration path is
+    not complete.
+  image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/json-api/cpanel
+  tags:
+  - Legacy
+  - cPanel
+  properties:
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel-api-2/
+  - type: Deprecation
+    url: >-
+      https://api.docs.cpanel.net/guides/guide-to-replacing-cpanel-api-1-functions-with-uapi-equivalents/
+- aid: cpanel:manage2
+  name: Manage2 API
+  description: >-
+    The Manage2 API automates cPanel LICENCE management for cPanel partners and direct licence holders
+    — activating, reactivating, transferring and cancelling licences, changing a licence's IP address,
+    managing groups and pickup phrases. It is the one cPanel API that runs on cPanel's own infrastructure
+    rather than the customer's server, at manage2.cpanel.net. Methods are GET and POST; output is XML,
+    JSON or YAML. Access is gated by an IP allowlist configured in the Manage2 profile before any call
+    is accepted, and cPanel publishes PHP (cPanelLicensing) and Perl helper classes. No OpenAPI is published
+    for it — the function reference is prose.
+  image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
+  humanURL: https://docs.cpanel.net/manage2/knowledge-base/guide-to-the-manage2-api/
+  baseURL: https://manage2.cpanel.net/
+  tags:
+  - Licensing
+  - Partners
+  - Billing
+  - Reseller
+  tags_raw:
+  - Licensing
+  - Partner
+  - Billing
+  - Reseller
+  properties:
+  - type: Documentation
+    url: https://docs.cpanel.net/manage2/knowledge-base/guide-to-the-manage2-api/
+  - type: APIReference
+    url: https://docs.cpanel.net/manage2/
+  - type: Authentication
+    url: https://docs.cpanel.net/manage2/knowledge-base/manage2-authentication-methods/
+  - type: ErrorCatalog
+    url: https://docs.cpanel.net/manage2/knowledge-base/manage2-return-data/
+  features:
+  - name: Licence Lifecycle
+    description: Add, activate, reactivate, transfer and cancel cPanel licences.
+  - name: IP Allowlist Access Control
+    description: Calls are only accepted from IP addresses added to the Manage2 profile.
+  - name: Multiple Output Formats
+    description: XML, JSON or YAML, selected with the output parameter.
+- aid: cpanel:cpanel-360-monitoring-api
+  name: cPanel 360 Monitoring API
+  description: The 360 Monitoring module for WHM API 1.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - 360 Monitoring
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-360-monitoring-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-account-creation-api
+  name: cPanel Account Creation API
+  description: Accounts Creation / Accounts
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Account Creation
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-account-creation-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-account-enhancements-api
+  name: cPanel Account Enhancements API
+  description: The Account Enhancement module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Account Enhancements
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-account-enhancements-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-account-management-api
+  name: cPanel Account Management API
+  description: Accounts / Account Management
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Account Management
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-account-management-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-account-restoration-api
+  name: cPanel Account Restoration API
+  description: The Account Restoration module for WHM API 1.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Account Restoration
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-account-restoration-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-accounts-api
+  name: cPanel Accounts API
+  description: The Accounts module for WHM API 1.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Account
+  tags_raw:
+  - Accounts
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-accounts-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-addondomain-api
+  name: cPanel Addon Domain API
+  description: The AddonDomain module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Addon Domain
+  tags_raw:
+  - AddonDomain
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-addondomain-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-api-execution-api
+  name: cPanel API Execution API
+  description: The Server Administration module for WHM API 1.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - API Execution
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-api-execution-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-applications-api
+  name: cPanel Applications API
+  description: API Development Tools / Applications
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Application
+  tags_raw:
+  - Applications
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-applications-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-authentication-api
+  name: cPanel Authentication API
+  description: The Authentication module for WHM API 1.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Authentication
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-authentication-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-backup-api
+  name: cPanel Backup API
+  description: The Backup module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Backup
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-backup-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-backups-api
+  name: cPanel Backups API
+  description: The Backups module for WHM API 1.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Backups
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-backups-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-bandwidth-and-disk-quotas-api
+  name: cPanel Bandwidth and Disk Quotas API
+  description: Accounts / Bandwidth and Disk Quotas
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Bandwidth and Disk Quotas
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-bandwidth-and-disk-quotas-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-bandwidth-api
+  name: cPanel Bandwidth API
+  description: The Bandwidth module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Bandwidth
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-bandwidth-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-batch-api
+  name: cPanel Batch API
+  description: The Batch module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Batch
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-batch-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-blockip-api
+  name: cPanel Block IP API
+  description: The BlockIP module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - BlockIP
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-blockip-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-boxtrapper-api
+  name: cPanel Box Trapper API
+  description: The BoxTrapper module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Box Trapper
+  tags_raw:
+  - BoxTrapper
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-boxtrapper-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-branding-api
+  name: cPanel Branding API
+  description: The Branding module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Branding
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-branding-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-cachebuster-api
+  name: cPanel Cache Buster API
+  description: The CacheBuster module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Cache Buster
+  tags_raw:
+  - CacheBuster
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-cachebuster-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-chkservd-api
+  name: cPanel Chkservd API
+  description: The Chkservd module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Chkservd
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-chkservd-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-chrome-api
+  name: cPanel Chrome API
+  description: The Chrome module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Chrome
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-chrome-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-clamscanner-api
+  name: cPanel Clam Scanner API
+  description: The ClamScanner module provides methods for ClamAV® virus scans and disinfection.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Clam Scanner
+  tags_raw:
+  - ClamScanner
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-clamscanner-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-configurations-api
+  name: cPanel Configurations API
+  description: Server Administration / Configurations
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Configurations
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-configurations-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-cpanel-analytics-api
+  name: cPanel cPanel Analytics API
+  description: The cPanel Analytics module for WHM API 1.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - cPanel Analytics
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-cpanel-analytics-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-cpanel-server-information-api
+  name: cPanel cPanel Server Information API
+  description: Server Information / cPanel Server Information
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - cPanel Server Information
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-cpanel-server-information-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-cpgreylist-api
+  name: cPanel C P Grey List API
+  description: The cPGreyList module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - cPGreyList
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-cpgreylist-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-cphulk-api
+  name: cPanel C P Hulk API
+  description: The cPHulk module for WHM API 1.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - cPHulk
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-cphulk-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-csvimport-api
+  name: cPanel CSV Import API
+  description: The CSVImport module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - CSV Import
+  tags_raw:
+  - CSVImport
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-csvimport-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-customizations-api
+  name: cPanel Customizations API
+  description: The Customizations module for WHM API 1.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Customizations
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-customizations-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-databases-api
+  name: cPanel Databases API
+  description: The Databases module for WHM API 1.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Database
+  tags_raw:
+  - Databases
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-databases-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-dav-api
+  name: cPanel DAV API
+  description: The DAV module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - DAV
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-dav-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-dcv-api
+  name: cPanel DCV API
+  description: The DCV module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - DCV
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-dcv-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-directoryindexes-api
+  name: cPanel Directory Indexes API
+  description: The DirectoryIndexes module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Directory Indexes
+  tags_raw:
+  - DirectoryIndexes
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-directoryindexes-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-directoryprivacy-api
+  name: cPanel Directory Privacy API
+  description: The DirectoryPrivacy module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Directory Privacy
+  tags_raw:
+  - DirectoryPrivacy
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-directoryprivacy-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-directoryprotection-api
+  name: cPanel Directory Protection API
+  description: The DirectoryProtection module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Directory Protection
+  tags_raw:
+  - DirectoryProtection
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-directoryprotection-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-dns-api
+  name: cPanel DNS API
+  description: The DNS module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - DNS
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-dns-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-dnssec-api
+  name: cPanel DNSSEC API
+  description: The DNSSEC module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - DNSSEC
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-dnssec-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-domain-api
+  name: cPanel Domain API
+  description: The Domain module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Domain
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-domain-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-domain-information-api
+  name: cPanel Domain Information API
+  description: Accounts / Domain Domain Information
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Domain Information
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-domain-information-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-domaininfo-api
+  name: cPanel Domain Info API
+  description: The DomainInfo module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Domain Info
+  tags_raw:
+  - DomainInfo
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-domaininfo-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-domainrecommendations-api
+  name: cPanel Domain Recommendations API
+  description: The DomainRecommendations module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Domain Recommendations
+  tags_raw:
+  - DomainRecommendations
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-domainrecommendations-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-dynamicdns-api
+  name: cPanel Dynamic DNS API
+  description: The DynamicDNS module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Dynamic DNS
+  tags_raw:
+  - DynamicDNS
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-dynamicdns-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-ea4-api
+  name: cPanel EA4 API
+  description: The EA4 module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - EA4
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-ea4-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-easyapache-api
+  name: cPanel Easy Apache API
+  description: The EasyApache module for WHM API 1.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Easy Apache
+  tags_raw:
+  - EasyApache
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-easyapache-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-email-api
+  name: cPanel Email API
+  description: The Email module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Email
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-email-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-email-dns-settings-api
+  name: cPanel Email DNS Settings API
+  description: DNS / Email DNS Settings
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Email DNS Settings
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-email-dns-settings-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-emailauth-api
+  name: cPanel Email Auth API
+  description: The EmailAuth module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Email Auth
+  tags_raw:
+  - EmailAuth
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-emailauth-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-externalauthentication-api
+  name: cPanel External Authentication API
+  description: The ExternalAuthentication module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - External Authentication
+  tags_raw:
+  - ExternalAuthentication
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-externalauthentication-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-extractinfo-api
+  name: cPanel Extract Info API
+  description: The ExtractInfo module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Extract Info
+  tags_raw:
+  - ExtractInfo
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-extractinfo-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-features-api
+  name: cPanel Features API
+  description: The Features module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Features
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-features-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-file-restoration-api
+  name: cPanel File Restoration API
+  description: cPanel Account Backups / File Restoration
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - File Restoration
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-file-restoration-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-fileman-api
+  name: cPanel Fileman API
+  description: The Fileman module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Fileman
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-fileman-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-ftp-api
+  name: cPanel Ftp API
+  description: The FTP module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - FTP
+  tags_raw:
+  - Ftp
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-ftp-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-gpg-api
+  name: cPanel GPG API
+  description: The GPG module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - GPG
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-gpg-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-greylisting-api
+  name: cPanel Greylisting API
+  description: The Greylisting module for WHM API 1.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Greylisting
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-greylisting-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-imagemanager-api
+  name: cPanel Image Manager API
+  description: The ImageManager module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Image Manager
+  tags_raw:
+  - ImageManager
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-imagemanager-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-inproductsurvey-api
+  name: cPanel In Product Survey API
+  description: The InProductSurvey module for cPanel UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - In Product Survey
+  tags_raw:
+  - InProductSurvey
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-inproductsurvey-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-integration-api
+  name: cPanel Integration API
+  description: The Integration module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Integration
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-integration-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-ip-addresses-api
+  name: cPanel IP Addresses API
+  description: The IP Addresses module for WHM API 1.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - IP Address
+  tags_raw:
+  - IP Addresses
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-ip-addresses-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-langphp-api
+  name: cPanel Lang PHP API
+  description: The LangPHP module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - LangPHP
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-langphp-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-lastlogin-api
+  name: cPanel Last Login API
+  description: The LastLogin module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Last Login
+  tags_raw:
+  - LastLogin
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-lastlogin-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-locale-api
+  name: cPanel Locale API
+  description: The Locale module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Locale
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-locale-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-logmanager-api
+  name: cPanel Log Manager API
+  description: The LogManager module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Log Manager
+  tags_raw:
+  - LogManager
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-logmanager-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-mail-api
+  name: cPanel Mail API
+  description: The Mail module for WHM API 1.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Mail
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-mail-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-mailboxes-api
+  name: cPanel Mailboxes API
+  description: The Mailboxes module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Mailboxes
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-mailboxes-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-market-api
+  name: cPanel Market API
+  description: The Market module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Markets
+  tags_raw:
+  - Market
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-market-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-mime-api
+  name: cPanel Mime API
+  description: The Mime module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Mime
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-mime-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-modsecurity-api
+  name: cPanel Mod Security API
+  description: The ModSecurity module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Mod Security
+  tags_raw:
+  - ModSecurity
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-modsecurity-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-mysql-api
+  name: cPanel Mysql API
+  description: The Mysql module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - MySQL
+  tags_raw:
+  - Mysql
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-mysql-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-nginx-manager-api
+  name: cPanel NGINX Manager API
+  description: The NGINX Manager module for WHM API 1.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - NGINX Manager
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-nginx-manager-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-nginxcaching-api
+  name: cPanel Nginx Caching API
+  description: The NginxCaching module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Nginx Caching
+  tags_raw:
+  - NginxCaching
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-nginxcaching-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-notifications-api
+  name: cPanel Notifications API
+  description: The Notifications module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Notification
+  tags_raw:
+  - Notifications
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-notifications-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-packages-api
+  name: cPanel Packages API
+  description: The Packages module for WHM API 1.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Packages
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-packages-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-park-api
+  name: cPanel Park API
+  description: The Park module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Park
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-park-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-parser-api
+  name: cPanel Parser API
+  description: The Parser module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Parser
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-parser-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-passengerapps-api
+  name: cPanel Passenger Apps API
+  description: The PassengerApps module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Passenger Apps
+  tags_raw:
+  - PassengerApps
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-passengerapps-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-passwdstrength-api
+  name: cPanel Passwd Strength API
+  description: The PasswdStrength module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Passwd Strength
+  tags_raw:
+  - PasswdStrength
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-passwdstrength-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-passwords-api
+  name: cPanel Passwords API
+  description: Accounts / Passwords
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Passwords
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-passwords-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-personalization-api
+  name: cPanel Personalization API
+  description: The Personalization module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Personalization
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-personalization-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-php-api
+  name: cPanel PHP API
+  description: PHP recommendations
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - PHP
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-php-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-php-fpm-api
+  name: cPanel PHP FPM API
+  description: Web Server Configuration / PHP-FPM
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - PHP-FPM
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-php-fpm-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-plugin-based-features-api
+  name: cPanel Plugin-Based Features API
+  description: The plugin-based features module for WHM API 1.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Plugin-Based Features
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-plugin-based-features-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-plugins-api
+  name: cPanel Plugins API
+  description: The Plugins module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Plugins
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-plugins-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-postgresql-api
+  name: cPanel Postgresql API
+  description: The Postgresql module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - PostgreSQL
+  tags_raw:
+  - Postgresql
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-postgresql-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-pushbullet-api
+  name: cPanel Pushbullet API
+  description: The Pushbullet module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Pushbullet
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-pushbullet-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-quota-api
+  name: cPanel Quota API
+  description: The Quota module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Quota
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-quota-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-resellers-api
+  name: cPanel Resellers API
+  description: The Resellers module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Resellers
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-resellers-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-rpm-api
+  name: cPanel RPM API
+  description: The RPM module for WHM API 1.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - RPM
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-rpm-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-script-hooks-api
+  name: cPanel Script Hooks API
+  description: The Script Hooks module for WHM API 1.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Script Hooks
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-script-hooks-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-security-api
+  name: cPanel Security API
+  description: The Security module for WHM API 1.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Security
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-security-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-server-administration-api
+  name: cPanel Server Administration API
+  description: The Server Administration module for WHM API 1.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Server Administration
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-server-administration-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-serviceproxy-api
+  name: cPanel Service Proxy API
+  description: The ServiceProxy module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Service Proxy
+  tags_raw:
+  - ServiceProxy
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-serviceproxy-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-services-api
+  name: cPanel Services API
+  description: Server Administration / Services
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Services
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-services-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-session-api
+  name: cPanel Session API
+  description: The Session module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Sessions
+  tags_raw:
+  - Session
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-session-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-sitejet-api
+  name: cPanel Sitejet API
+  description: The Sitejet module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Sitejet
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-sitejet-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-sitequality-api
+  name: cPanel Site Quality API
+  description: The SiteQuality module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Site Quality
+  tags_raw:
+  - SiteQuality
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-sitequality-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-spamassassin-api
+  name: cPanel Spam Assassin API
+  description: The SpamAssassin module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Spam Assassin
+  tags_raw:
+  - SpamAssassin
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-spamassassin-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-ssh-api
+  name: cPanel SSH API
+  description: The SSH module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - SSH
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-ssh-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-ssh-keys-and-connections-api
+  name: cPanel SSH Keys and Connections API
+  description: Authentication / SSH Keys and Connections
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - SSH Keys and Connections
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-ssh-keys-and-connections-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-ssl-api
+  name: cPanel SSL API
+  description: The SSL module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - SSL
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-ssl-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-stats-api
+  name: cPanel Stats API
+  description: The Stats module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Stats
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-stats-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-statsbar-api
+  name: cPanel Stats Bar API
+  description: The StatsBar module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Stats Bar
+  tags_raw:
+  - StatsBar
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-statsbar-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-statsmanager-api
+  name: cPanel Stats Manager API
+  description: The StatsManager module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Stats Manager
+  tags_raw:
+  - StatsManager
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-statsmanager-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-styles-api
+  name: cPanel Styles API
+  description: Server Administration / Account Management
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Styles
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-styles-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-subdomains-api
+  name: cPanel Subdomains API
+  description: The SubDomain module for cPanel UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Subdomains
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-subdomains-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-support-tickets-api
+  name: cPanel Support Tickets API
+  description: The Support Tickets module for WHM API 1.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Support Tickets
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-support-tickets-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-suspensions-api
+  name: cPanel Suspensions API
+  description: Accounts / Suspensions
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Suspensions
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-suspensions-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-team-roles-api
+  name: cPanel Team Roles API
+  description: The Team Roles module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Team Roles
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-team-roles-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-team-users-api
+  name: cPanel Team Users API
+  description: The Team User module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Team Users
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-team-users-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-themes-api
+  name: cPanel Themes API
+  description: The Themes module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Themes
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-themes-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-tokens-api
+  name: cPanel Tokens API
+  description: The Tokens module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Tokens
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-tokens-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-transfers-api
+  name: cPanel Transfers API
+  description: The Transfers module for WHM API 1.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Transfers
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-transfers-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-trash-api
+  name: cPanel Trash API
+  description: The Trash module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Trash
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-trash-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-updates-api
+  name: cPanel Updates API
+  description: Server Administration / Updates
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Updates
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-updates-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-usermanager-api
+  name: cPanel User Manager API
+  description: The UserManager module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - User Manager
+  tags_raw:
+  - UserManager
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-usermanager-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-users-api
+  name: cPanel Users API
+  description: The Users module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - User
+  tags_raw:
+  - Users
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-users-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-variables-api
+  name: cPanel Variables API
+  description: The Variables module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Variables
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-variables-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-versioncontroldeployment-api
+  name: cPanel Version Control Deployment API
+  description: The VersionControlDeployment module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Version Control Deployment
+  tags_raw:
+  - VersionControlDeployment
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-versioncontroldeployment-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-web-log-retention-api
+  name: cPanel Web Log Retention API
+  description: The Web Log Retention module for WHM API 1.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Web Log Retention
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-web-log-retention-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-webapp-api
+  name: cPanel Web App API
+  description: The WebApp module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Web App
+  tags_raw:
+  - WebApp
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-webapp-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-webdisk-api
+  name: cPanel Web Disk API
+  description: The WebDisk module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Web Disk
+  tags_raw:
+  - WebDisk
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-webdisk-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-webmailapps-api
+  name: cPanel Webmail Apps API
+  description: The WebmailApps module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Webmail Apps
+  tags_raw:
+  - WebmailApps
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-webmailapps-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-webprosmcp-api
+  name: cPanel Web Pros MCP API
+  description: The WebProsMCP module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - WebProsMCP
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-webprosmcp-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-webvhosts-api
+  name: cPanel Web Vhosts API
+  description: The WebVhosts module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Web Vhosts
+  tags_raw:
+  - WebVhosts
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-webvhosts-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-whm-access-api
+  name: cPanel WHM Access API
+  description: Security / WHM Access
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - WHM Access
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-whm-access-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-wordpressbackup-api
+  name: cPanel Word Press Backup API
+  description: The WordPressBackup module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Word Press Backup
+  tags_raw:
+  - WordPressBackup
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-wordpressbackup-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-wordpressrestore-api
+  name: cPanel Word Press Restore API
+  description: The WordPressRestore module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Word Press Restore
+  tags_raw:
+  - WordPressRestore
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-wordpressrestore-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-wordpresssite-api
+  name: cPanel Word Press Site API
+  description: The WordPressSite module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Word Press Site
+  tags_raw:
+  - WordPressSite
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-wordpresssite-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-zoneedit-api
+  name: cPanel Zone Edit API
+  description: The ZoneEdit module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/execute
+  tags:
+  - Zone Edit
+  tags_raw:
+  - ZoneEdit
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-zoneedit-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-backup-info-api
+  name: cPanel Backup Info API
+  description: The BackupInfo module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/json-api/cpanel
+  tags:
+  - Backup Info
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-backup-info-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-c-cs-api
+  name: cPanel C Cs API
+  description: The CCS module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/json-api/cpanel
+  tags:
+  - C Cs
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-c-cs-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-contact-information-api
+  name: cPanel Contact Information API
+  description: The ContactInformation module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/json-api/cpanel
+  tags:
+  - Contact Information
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-contact-information-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-contact-us-api
+  name: cPanel Contact Us API
+  description: The Contactus module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/json-api/cpanel
+  tags:
+  - Contact Us
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-contact-us-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-domain-lookup-api
+  name: cPanel Domain Lookup API
+  description: The DomainLookup module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/json-api/cpanel
+  tags:
+  - Domain Lookup
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-domain-lookup-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-known-hosts-api
+  name: cPanel Known Hosts API
+  description: The KnownHosts module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/json-api/cpanel
+  tags:
+  - Known Hosts
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-known-hosts-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-resource-usage-api
+  name: cPanel Resource Usage API
+  description: The ResourceUsage module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/json-api/cpanel
+  tags:
+  - Resource Usage
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-resource-usage-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-server-information-api
+  name: cPanel Server Information API
+  description: The ServerInformation module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/json-api/cpanel
+  tags:
+  - Server Information
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-server-information-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-sub-domain-api
+  name: cPanel Sub Domain API
+  description: The SubDomain module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/json-api/cpanel
+  tags:
+  - Sub Domain
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-sub-domain-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-two-factor-auth-api
+  name: cPanel Two Factor Auth API
+  description: The TwoFactorAuth module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/json-api/cpanel
+  tags:
+  - Two Factor Auth
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-two-factor-auth-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-user-data-api
+  name: cPanel User Data API
+  description: The UserData module for cPanel UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/json-api/cpanel
+  tags:
+  - User Data
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-user-data-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-user-tasks-api
+  name: cPanel User Tasks API
+  description: The UserTasks module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/json-api/cpanel
+  tags:
+  - User Tasks
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-user-tasks-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+- aid: cpanel:cpanel-version-control-api
+  name: cPanel Version Control API
+  description: The VersionControl module for UAPI.
+  humanURL: https://api.docs.cpanel.net/cpanel/introduction/
+  baseURL: https://{host}:2083/json-api/cpanel
+  tags:
+  - Version Control
+  properties:
+  - type: OpenAPI
+    url: openapi/cpanel-version-control-api-openapi.yml
+  - type: Documentation
+    url: https://api.docs.cpanel.net/cpanel/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/cpanel/tokens/
+  - type: Documentation
+    url: https://api.docs.cpanel.net/whm/introduction/
+  - type: APIReference
+    url: https://api.docs.cpanel.net/specifications/whm.openapi
+  - type: Authentication
+    url: https://api.docs.cpanel.net/whm/tokens/
+common:
+- type: CapabilityMap
+  url: capabilities/cpanel-capability-edges.yml
+  name: cPanel Business Capability Map
+- type: Overlay
+  url: overlays/cpanel-uapi-overlay.yaml
+- type: Overlay
+  url: overlays/cpanel-whm-api-overlay.yaml
+- type: Website
+  url: https://cpanel.net/
+- type: DeveloperPortal
+  url: https://www.cpanel.net/developers/
+- type: Documentation
+  url: https://api.docs.cpanel.net/
+- type: APIReference
+  url: https://api.docs.cpanel.net/specifications/cpanel.openapi
+- type: GettingStarted
+  url: https://api.docs.cpanel.net/guides/quickstart-development-guide/
+- type: Tutorials
+  url: https://api.docs.cpanel.net/guides/
+- type: KnowledgeBase
+  url: https://docs.cpanel.net/knowledge-base/
+- type: Authentication
+  url: authentication/cpanel-authentication.yml
+- type: Authentication
+  url: https://api.docs.cpanel.net/guides/guide-to-api-authentication/
+- type: OAuthScopes
+  url: scopes/cpanel-scopes.yml
+- type: MCPServer
+  url: mcp/cpanel-mcp.yml
+- type: ToolCrosswalk
+  url: mcp/cpanel-tool-crosswalk.yml
+- type: AgentSkill
+  url: skills/_index.yml
+- type: AgenticAccess
+  url: agentic-access/cpanel-agentic-access.yml
+- type: LLMsTxt
+  url: llms/cpanel-llms.txt
+- type: LlmsText
+  url: https://api.docs.cpanel.net/llms.txt
+- type: Packages
+  url: packages/cpanel-packages.yml
+- type: SDKs
+  url: packages/cpanel-packages.yml
+- type: CLI
+  url: cli/cpanel-cli.yml
+- type: Conventions
+  url: conventions/cpanel-conventions.yml
+- type: ErrorCatalog
+  url: errors/cpanel-problem-types.yml
+- type: DataModel
+  url: data-model/cpanel-data-model.yml
+- type: Conformance
+  url: conformance/cpanel-conformance.yml
+- type: Lifecycle
+  url: lifecycle/cpanel-lifecycle.yml
+- type: Webhooks
+  url: asyncapi/cpanel-webhooks.yml
+- type: Sandbox
+  url: sandbox/cpanel-sandbox.yml
+- type: Plans
+  url: plans/cpanel-plans-pricing.yml
+- type: RateLimits
+  url: rate-limits/cpanel-rate-limits.yml
+- type: FinOps
+  url: finops/cpanel-finops.yml
+- type: WellKnown
+  url: well-known/cpanel-well-known.yml
+- type: SecurityTxt
+  url: well-known/cpanel-security.txt
+- type: Security
+  url: security/cpanel-vulnerability-disclosure.yml
+- type: VulnerabilityDisclosure
+  url: security/cpanel-vulnerability-disclosure.yml
+- type: DomainSecurity
+  url: security/cpanel-domain-security.yml
+- type: ChangeLog
+  url: changelog/cpanel-changelog.yml
+- type: ChangeLog
+  url: https://docs.cpanel.net/changelogs/
+- type: ReleaseNotes
+  url: https://docs.cpanel.net/release-notes/
+- type: StatusPage
+  url: https://status.cpanel.net/
+- type: Roadmap
+  url: https://features.cpanel.net/
+- type: Pricing
+  url: https://cpanel.net/pricing/
+- type: SignUp
+  url: https://www.cpanel.net/products/trial/
+- type: Support
+  url: https://support.cpanel.net/hc/en-us
+- type: Forums
+  url: https://forums.cpanel.net/
+- type: Blog
+  url: https://www.cpanel.net/blog/
+- type: GitHub
+  url: https://github.com/CpanelInc
+- type: GitHubOrganization
+  url: https://github.com/CpanelInc
+- type: TermsOfService
+  url: https://www.cpanel.net/legal-notices/
+- type: PrivacyPolicy
+  url: https://cpanel.net/privacy-policy/
+- type: LinkedIn
+  url: https://www.linkedin.com/company/cpanel
+- type: Integrations
+  url: https://www.cpanel.net/partners/
+- type: Training
+  url: https://university.cpanel.net/
+- type: DataProcessing
+  url: privacy/cpanel-privacy-policy.yml
+integrations:
+- name: License Verification
+maintainers:
+- FN: Kin Lane
+  email: kin@apievangelist.com
+x-enrichment:
+  date: '2026-09-05'
+  status: enriched
+  artifacts_added: 32
+  pass: local-v3
